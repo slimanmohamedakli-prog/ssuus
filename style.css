@@ -1,0 +1,175 @@
+v/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* تصميم الـ Hero مع صورة المطور */
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    /* استبدل الرابط أدناه بمسار صورتك المحلية 1000049315.jpg إذا كانت جاهزة */
+    background: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072&auto=format&fit=crop') no-repeat center center/cover;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.6));
+}
+
+/* أنيميشن الضوء خلف الترحيب */
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.glow-effect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.15);
+    filter: blur(60px);
+    border-radius: 50%;
+    animation: pulseGlow 4s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); background: rgba(255, 255, 255, 0.2); }
+}
+
+/* تأثير الكتابة الاحترافي */
+.typewriter {
+    font-size: 4rem;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 4px solid #fff;
+    width: 0;
+    margin: 0 auto;
+    animation: typing 3s steps(18) forwards, blink 0.8s infinite;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #aaa;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+/* البطاقات وتأثيراتها */
+.section { padding: 80px 10%; text-align: center; }
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background: #fff;
+}
+
+.cards-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #0d0d0d;
+    border: 1px solid #222;
+    padding: 50px 30px;
+    width: 380px;
+    transition: 0.5s;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.card:hover {
+    background: #fff;
+    color: #000;
+    transform: translateY(-15px);
+}
+
+.card:hover .card-icon { color: #000; }
+
+/* التواصل */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.contact-item i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.social a {
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid #444;
+    padding: 15px 30px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.social a:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* التجاوب */
+@media (max-width: 768px) {
+    .typewriter { font-size: 2rem; }
+    .hero { background-attachment: scroll; } /* أفضل للهواتف لسرعة الأداء */
+}
